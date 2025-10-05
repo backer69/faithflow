@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FaithFlow Unit</title>
+  <meta name="description" content="FaithFlow Unit — Musique • Évangélisation • Jeunesse" />
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --text: #f5f5f5;
+      --accent: #00d4ff;
+      --muted: #aaa;
+      --card-bg: #1a1a1a;
+      --radius: 16px;
+      --transition: 0.5s ease;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* HEADER */
+    header {
+      position: relative;
+      text-align: center;
+      padding: 4rem 1.5rem 3rem;
+      border-bottom: 1px solid #222;
+      overflow: hidden;
+    }
+
+    /* Titre principal avec halo spirituel pulsant */
+    h1 {
+      font-size: 2.5rem;
+      margin: 0;
+      color: var(--accent);
+      position: relative;
+      z-index: 2;
+      transition: transform 0.2s ease-out;
+      will-change: transform;
+      text-shadow: 0 0 10px #00d4ff, 0 0 20px #00d4ff33, 0 0 40px #00d4ff22;
+      animation: pulseGlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        text-shadow: 0 0 10px #00d4ff, 0 0 20px #00d4ff33, 0 0 40px #00d4ff22;
+      }
+      50% {
+        text-shadow: 0 0 20px #00d4ff, 0 0 40px #00d4ff66, 0 0 60px #00d4ffaa;
+      }
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at center, #00d4ff22, transparent 70%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* Sous-titre avec effet de fade-in au chargement */
+    header p {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeInUp 1.5s ease forwards;
+      animation-delay: 0.6s;
+      margin-top: 0.5rem;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* CONTENU PRINCIPAL */
+    main {
+      padding: 1rem;
+      display: grid;
+      gap: 2rem;
+    }
+
+    section {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cartes */
+    .card {
+      background: var(--card-bg);
+      padding: 1rem;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+      transition: transform 0.6s ease, opacity 0.6s ease;
+      opacity: 0;
+      transform: scale(0.9);
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    h2 {
+      color: var(--accent);
+      margin-top: 0;
+    }
+
+    /* Boutons */
+    button {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--radius);
+      font-weight: bold;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+    }
+
+    button:hover {
+      background: #09f;
+      transform: scale(1.05);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid #222;
+      padding: 1rem 0;
+      font-size: 0.9rem;
+    }
+
+    /* RESPONSIVE */
+    @media (min-width: 700px) {
+      main {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1000px) {
+      main {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 id="parallaxTitle">FaithFlow Unit</h1>
+    <p>Musique 🎵 • Évangélisation ✝️ • Jeunesse 💫</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>À propos</h2>
+      <p>
+        FaithFlow Unit est une initiative dédiée à inspirer, motiver et unir la jeunesse à travers la foi,
+        la musique et la créativité. Notre mission est d’amplifier les voix de la nouvelle génération.
+      </p>
+    </section>
+
+    <section>
+      <h2>Musique & Médias</h2>
+      <div class="card">
+        <h3>Album Spirit Waves</h3>
+        <p>Un voyage spirituel à travers des sons modernes et inspirants.</p>
+        <button>Écouter</button>
+      </div>
+      <div class="card">
+        <h3>Podcast FaithTalk</h3>
+        <p>Des discussions profondes sur la foi et le développement personnel.</p>
+        <button>Découvrir</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Événements</h2>
+      <div class="card">
+        <h3>Flow Worship Night</h3>
+        <p>Un moment de louange et d’unité entre jeunes passionnés de Dieu.</p>
+        <button>Participer</button>
+      </div>
+      <div class="card">
+        <h3>FaithCamp 2025</h3>
+        <p>Un camp d’été pour apprendre, prier et grandir ensemble.</p>
+        <button>S’inscrire</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>Envie de collaborer ou de rejoindre le mouvement ?</p>
+      <button>Nous écrire</button>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> FaithFlow Unit — Tous droits réservés.
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Apparition fluide des sections
+    const sections = document.querySelectorAll('section');
+    const observerSections = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observerSections.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    sections.forEach(sec => observerSections.observe(sec));
+
+    // Zoom fluide des cartes
+    const cards = document.querySelectorAll('.card');
+    const observerCards = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observerCards.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+    cards.forEach(card => observerCards.observe(card));
+
+    // Effet parallaxe sur le titre
+    const title = document.getElementById('parallaxTitle');
+    window.addEventListener('scroll', () => {
+      const offset = window.scrollY * 0.3; // vitesse du défilement
+      title.style.transform = `translateY(${offset}px)`;
+    });
+  </script>
+</body>
+</html>
